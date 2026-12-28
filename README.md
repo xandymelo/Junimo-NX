@@ -21,13 +21,13 @@ It is SMAPI-NX v1.1 plus two changes:
 
 ## How to use it
 
-There is no download yet, so you build it yourself. You need your own PC copy of Stardew Valley 1.6.15.
+You need your own PC copy of Stardew Valley 1.6.15. Back up your saves first.
 
 1. Build and install the game with your mods, following the [SMAPI-NX guide](docs/SMAPI-NX.md).
-2. Build the menu with `native/mod-menu/build.sh` and copy `stardew-mods.nro` to `/switch/` on the SD card.
+2. Download `stardew-mods.nro` from the [releases](../../releases) and copy it to `/switch/` on the SD card.
 3. On the Switch, hold R while opening any game to enter the Homebrew Menu, then open **Junimo-NX**.
 
-Mods are compiled together with the game. The menu can turn off what you built, but a new mod needs a new build. Back up your saves first.
+Mods are compiled together with the game. The menu can turn off what you built, but a new mod needs a new build.
 
 Never share `smapi_nx.nro` or the `game` folder. They contain the game.
 
