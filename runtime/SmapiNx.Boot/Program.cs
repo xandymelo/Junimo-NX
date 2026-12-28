@@ -200,10 +200,11 @@ static class Boot
         {
             var gp = monoGame.GetType("Microsoft.Xna.Framework.Input.GamePad");
             var pads = (System.Collections.IDictionary)AccessTools.Field(gp, "Gamepads").GetValue(null);
-            // Label layout like the retail Switch game: Nintendo A = confirm (Xbox A), B = cancel.
+            // Like the retail Switch game: A and B by label (Nintendo A = confirm = Xbox A, B = cancel), X and Y by
+            // position (Nintendo Y, left = tool = Xbox X; Nintendo X, top = menu = Xbox Y).
             // SDL's built-in "Switch Controller" mapping is positional (a:b1, b:b0).
             int mapped = SDL_GameControllerAddMapping(SwitchPadMapping);
-            W($"controller mapping (label layout): {mapped}");
+            W($"controller mapping (retail layout): {mapped}");
             if (pads.Count == 0 && SDL_NumJoysticks() > 0 && SDL_IsGameController(0) != 0)
                 AccessTools.Method(gp, "AddDevice").Invoke(null, new object[] { 0 });
             W($"gamepads registered: {pads.Count}");
@@ -213,7 +214,7 @@ static class Boot
 
     [DllImport("SDL2")] static extern IntPtr SDL_JoystickOpen(int index);
     [DllImport("SDL2")] static extern int SDL_GameControllerAddMapping(string mapping);
-    const string SwitchPadMapping = "000038f853776974636820436f6e7400,Switch Controller,a:b0,b:b1,x:b2,y:b3,back:b11,start:b10,"
+    const string SwitchPadMapping = "000038f853776974636820436f6e7400,Switch Controller,a:b0,b:b1,x:b3,y:b2,back:b11,start:b10,"
         + "leftshoulder:b6,rightshoulder:b7,lefttrigger:b8,righttrigger:b9,leftstick:b4,rightstick:b5,"
         + "dpup:b13,dpdown:b15,dpleft:b12,dpright:b14,leftx:a0,lefty:a1,rightx:a2,righty:a3,";
     [DllImport("SDL2")] static extern IntPtr SDL_GameControllerMapping(IntPtr controller);
