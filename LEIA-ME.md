@@ -37,6 +37,10 @@ Depois dos testes: issue e PR do erro da missão (ramo `quest-write`) e PR dos b
 - Compilar o jogo: `RESUME=1 ./build-sampi-turbo.sh sampi/pokemon` com a mesma máquina ligada
 - Backup e leitura do cartão, sem gravar: `tools/mtp/backup.sh`
 
+## Cópia no GitHub
+
+Este projeto vai para a branch `stardew-com-mods` do fork xandymelo/SAMPI-NX (pública, sem PR): `git push`. Não apagar o fork enquanto ela estiver só lá. Jogo, mods de terceiros e fazendas ficam fora.
+
 ## Regras
 
 - Gravar no cartão, publicar ou comentar no GitHub só com autorização para aquela vez.
