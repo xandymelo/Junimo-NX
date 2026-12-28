@@ -9,7 +9,7 @@
 
 // What this app knows about some mods. Others work too: they are listed after these, by name.
 static const struct { const char *id, *about, *warning; int kind; } KNOWN[] = {
-    { "Griff.PelipperTown", "Pokémon para capturar, treinar e levar junto", "Fazendas com Pokémon podem perder dados se você salvar sem ele. Aperte de novo para desligar.", FREE },
+    { "Griff.PelipperTown", "Pokémon para capturar, treinar e levar junto", "Seus Pokémon ficam guardados e voltam quando você religar. Aperte de novo para desligar.", FREE },
     { "shekurika.WaterFish", "Mostra na água os peixes que dá para pescar", 0, FREE },
     { "Annosz.UiInfoSuite2", "Experiência, sorte do dia e dicas nos itens", 0, FREE },
     { "Pathoschild.LookupAnything", "Informações sobre o que você apontar", 0, FREE },

@@ -32,6 +32,7 @@ Depois dos testes: issue e PR do erro da missão (ramo `quest-write`) e PR dos b
 
 - Testar tudo (menos de um minuto): `./testar.sh`
 - Abrir uma fazenda no jogo do Mac, em cópia descartável: `./testar.sh jogo mods-pokemon lamoshi_396603038`
+- Conferir se os Pokémon sobrevivem a uma noite com o mod desligado (cópia, 2 minutos): `tests/pokemon-desligado/run.sh <pasta do save>`
 - Compilar a tela: `colima start -p sampi --activate=false`, `seletor/build.sh`, `colima stop -p sampi`
 - Compilar o jogo: `RESUME=1 ./build-sampi-turbo.sh sampi/pokemon` com a mesma máquina ligada
 - Backup e leitura do cartão, sem gravar: `tools/mtp/pre-perfis.sh`
