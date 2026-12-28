@@ -444,7 +444,20 @@ static class XmlHybrid
             Boot.Log($"XmlSerializer: write {o?.GetType().Name}: reflection-built {IsReflectionBuilt(__instance)}, reflection {refl}, generated {TempAssembly.GetValue(__instance) != null}, typed {Typed.GetValue(__instance)}, mode {ModeProp.GetValue(null)}");
         }
         if (!IsReflectionBuilt(__instance) && !refl)
-            return true;
+        {
+            if (System.Threading.Monitor.IsEntered(modeLock))
+                return true; // called from below (or from generated code): the mode is the default one
+            // A serializer with generated code that the game uses directly (SpaceCore's, e.g. for DescriptionElement in the
+            // daily quest). The mode is checked when Serialize runs: in reflection-only mode the generated code is ignored,
+            // and the reflection writer fails on items.
+            lock (modeLock)
+            {
+                modeDepth++; ModeProp.SetValue(null, defaultMode);
+                try { __instance.Serialize(xmlWriter, o, namespaces, encodingStyle, id); }
+                finally { if (--modeDepth == 0) ModeProp.SetValue(null, reflectionOnly); }
+            }
+            return false;
+        }
         IsReflection.SetValue(__instance, true);
         lock (modeLock)
         {
