@@ -1,0 +1,1 @@
+{ "Name": "PelipperProbe", "Author": "test", "Version": "1.0.0", "Description": "test only", "UniqueID": "stardewnx.PelipperProbe", "EntryDll": "PelipperProbe.dll", "MinimumApiVersion": "4.0.0", "Dependencies": [ { "UniqueID": "Griff.PelipperTown" }, { "UniqueID": "stardewnx.PelipperSwitchCompat", "IsRequired": false } ] }

@@ -1,0 +1,1 @@
+{ "Name": "PadProbe", "Author": "test", "Version": "1.0.0", "Description": "test only", "UniqueID": "stardewnx.PadProbe", "EntryDll": "PadProbe.dll", "MinimumApiVersion": "4.0.0", "Dependencies": [] }

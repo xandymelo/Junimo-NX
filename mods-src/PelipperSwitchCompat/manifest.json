@@ -1,0 +1,15 @@
+{
+  "Name": "Pelipper Town - Switch Compat",
+  "Author": "stardew-nx (local)",
+  "Version": "1.0.0",
+  "Description": "Decodes wild Pokemon sprites without SkiaSharp, which does not exist on the Switch.",
+  "UniqueID": "stardewnx.PelipperSwitchCompat",
+  "EntryDll": "PelipperSwitchCompat.dll",
+  "MinimumApiVersion": "4.0.0",
+  "Dependencies": [
+    {
+      "UniqueID": "Griff.PelipperTown",
+      "IsRequired": false
+    }
+  ]
+}

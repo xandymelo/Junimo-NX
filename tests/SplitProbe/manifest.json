@@ -1,0 +1,1 @@
+{ "Name": "SplitProbe", "Author": "test", "Version": "1.0.0", "Description": "test only", "UniqueID": "stardewnx.SplitProbe", "EntryDll": "SplitProbe.dll", "MinimumApiVersion": "4.0.0", "Dependencies": [] }

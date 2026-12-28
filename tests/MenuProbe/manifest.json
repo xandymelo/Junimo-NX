@@ -1,0 +1,1 @@
+{ "Name": "MenuProbe", "Author": "test", "Version": "1.0.0", "Description": "test only", "UniqueID": "stardewnx.MenuProbe", "EntryDll": "MenuProbe.dll", "MinimumApiVersion": "4.0.0", "Dependencies": [] }

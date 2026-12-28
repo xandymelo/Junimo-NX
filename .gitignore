@@ -1,0 +1,15 @@
+/*
+!/.gitignore
+!/LEIA-ME.md
+!/*.sh
+!/seletor/
+!/seletor-dois-perfis/
+!/mods-src/
+!/tests/
+!/tools/
+!/prs/
+/prs/ramos/
+out/
+obj/
+bin/
+.DS_Store

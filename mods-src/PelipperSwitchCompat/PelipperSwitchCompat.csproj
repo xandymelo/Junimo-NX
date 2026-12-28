@@ -1,0 +1,3 @@
+<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><TargetFramework>net6.0</TargetFramework><CheckEolTargetFramework>false</CheckEolTargetFramework><Nullable>disable</Nullable><DebugType>none</DebugType></PropertyGroup>
+<ItemGroup><Reference Include="Stardew Valley" HintPath="$(G)/Stardew Valley.dll" Private="false" />
+    <Reference Include="$(G)/StardewModdingAPI.dll" Private="false"/><Reference Include="$(G)/smapi-internal/SMAPI.Toolkit.CoreInterfaces.dll" Private="false"/><Reference Include="$(G)/MonoGame.Framework.dll" Private="false"/><Reference Include="$(G)/smapi-internal/0Harmony.dll" Private="false"/></ItemGroup></Project>

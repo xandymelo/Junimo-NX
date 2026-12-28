@@ -1,0 +1,1 @@
+{ "Name": "MemoryProbe", "Author": "test", "Version": "1.0.0", "Description": "test only", "UniqueID": "stardewnx.MemoryProbe", "EntryDll": "MemoryProbe.dll", "MinimumApiVersion": "4.0.0", "Dependencies": [] }
