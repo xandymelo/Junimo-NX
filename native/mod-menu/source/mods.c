@@ -1,4 +1,5 @@
 #include "mods.h"
+#include "lang.h"
 #include <dirent.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -7,25 +8,25 @@
 #include <sys/stat.h>
 #define PATH_SIZE 768
 
-// What this app knows about some mods. Others work too: they are listed after these, by name.
-static const struct { const char *id, *about, *warning; int kind; } KNOWN[] = {
-    { "Griff.PelipperTown", "Pokémon para capturar, treinar e levar junto", "Seus Pokémon ficam guardados e voltam quando você religar. Aperte de novo para desligar.", FREE },
-    { "shekurika.WaterFish", "Mostra na água os peixes que dá para pescar", 0, FREE },
-    { "Annosz.UiInfoSuite2", "Experiência, sorte do dia e dicas nos itens", 0, FREE },
-    { "Pathoschild.LookupAnything", "Informações sobre o que você apontar", 0, FREE },
-    { "thimadera.RealClock", "Relógio que anda de minuto em minuto", 0, FREE },
-    { "berkayylmao.InfiniteZoom", "Mais níveis de zoom", 0, FREE },
-    { "PeacefulEnd.DynamicReflections", "Reflexos na água", 0, FREE },
-    { "EpicBellyFlop45.MoreGrass", "Permite novos tipos de grama", 0, FREE },
-    { "Alvadea.MoreGrassPack", "Grama com flores e montinhos de neve", 0, FREE },
-    { "jorgamun.HorseSqueeze", "O cavalo passa em lugares apertados", 0, FREE },
-    { "PeacefulEnd.CustomCompanions", "Permite animais novos; a memória crescia com ele", 0, FREE },
-    { "SmolHooman.WildAnimals", "Animais silvestres; a memória crescia com ele", 0, FREE },
-    { "Pathoschild.ContentPatcher", "Base para pacotes que mudam o jogo", 0, FREE },
-    { "DIGUS.MailFrameworkMod", "Base para mods que mandam cartas", 0, FREE },
-    { "spacechase0.GenericModConfigMenu", "Menu para configurar os mods dentro do jogo", 0, FREE },
-    { "spacechase0.SpaceCore", "Liga e desliga junto com os mods que precisam dele", 0, FOLLOWS },
-    { "stardewnx.PelipperSwitchCompat", "Ajustes para o Switch, sempre ligados", 0, ALWAYS_ON },
+// What this app knows about some mods. Others work too: they are listed after these, by name. Texts: Portuguese, English.
+static const struct { const char *id, *about[2], *warning[2]; int kind; } KNOWN[] = {
+    { "Griff.PelipperTown", { "Pokémon para capturar, treinar e levar junto", "Pokémon to catch, train and take along" }, { "Seus Pokémon ficam guardados e voltam quando você religar. Aperte de novo para desligar.", "Your Pokémon are kept and come back when you turn this on again. Press again to turn it off." }, FREE },
+    { "shekurika.WaterFish", { "Mostra na água os peixes que dá para pescar", "Shows the fish you can catch in the water" }, { 0, 0 }, FREE },
+    { "Annosz.UiInfoSuite2", { "Experiência, sorte do dia e dicas nos itens", "Experience, daily luck and item tips" }, { 0, 0 }, FREE },
+    { "Pathoschild.LookupAnything", { "Informações sobre o que você apontar", "Information about whatever you point at" }, { 0, 0 }, FREE },
+    { "thimadera.RealClock", { "Relógio que anda de minuto em minuto", "A clock that moves minute by minute" }, { 0, 0 }, FREE },
+    { "berkayylmao.InfiniteZoom", { "Mais níveis de zoom", "More zoom levels" }, { 0, 0 }, FREE },
+    { "PeacefulEnd.DynamicReflections", { "Reflexos na água", "Reflections in the water" }, { 0, 0 }, FREE },
+    { "EpicBellyFlop45.MoreGrass", { "Permite novos tipos de grama", "Allows new kinds of grass" }, { 0, 0 }, FREE },
+    { "Alvadea.MoreGrassPack", { "Grama com flores e montinhos de neve", "Grass with flowers and small piles of snow" }, { 0, 0 }, FREE },
+    { "jorgamun.HorseSqueeze", { "O cavalo passa em lugares apertados", "Your horse fits through narrow places" }, { 0, 0 }, FREE },
+    { "PeacefulEnd.CustomCompanions", { "Permite animais novos; a memória crescia com ele", "Allows new animals; memory use kept growing with it" }, { 0, 0 }, FREE },
+    { "SmolHooman.WildAnimals", { "Animais silvestres; a memória crescia com ele", "Wild animals; memory use kept growing with it" }, { 0, 0 }, FREE },
+    { "Pathoschild.ContentPatcher", { "Base para pacotes que mudam o jogo", "Needed by packs that change the game" }, { 0, 0 }, FREE },
+    { "DIGUS.MailFrameworkMod", { "Base para mods que mandam cartas", "Needed by mods that send letters" }, { 0, 0 }, FREE },
+    { "spacechase0.GenericModConfigMenu", { "Menu para configurar os mods dentro do jogo", "A menu to set up mods inside the game" }, { 0, 0 }, FREE },
+    { "spacechase0.SpaceCore", { "Liga e desliga junto com os mods que precisam dele", "Goes on and off with the mods that need it" }, { 0, 0 }, FOLLOWS },
+    { "stardewnx.PelipperSwitchCompat", { "Ajustes para o Switch, sempre ligados", "Fixes for the Switch, always on" }, { 0, 0 }, ALWAYS_ON },
 };
 #define KNOWN_COUNT ((int)(sizeof KNOWN / sizeof *KNOWN))
 
@@ -124,7 +125,7 @@ int mods_load(const char *dir, Mods *m)
         if (off) { char other[PATH_SIZE]; snprintf(other, sizeof other, "%s/%s", dir, name); if (exists(other)) continue; } // an old copy next to the one in use
         for (int i = 0; i < x.need_count;) if (has_id(&x, x.needs[i])) { memmove(x.needs[i], x.needs[i + 1], (size_t)(7 - i) * sizeof x.needs[0]); x.need_count--; } else i++;
         x.on = x.was_on = !off; x.order = KNOWN_COUNT; x.about = "";
-        for (int k = 0; k < KNOWN_COUNT; k++) if (has_id(&x, KNOWN[k].id)) { x.order = k; x.about = KNOWN[k].about; x.warning = KNOWN[k].warning; x.kind = KNOWN[k].kind; break; }
+        for (int k = 0; k < KNOWN_COUNT; k++) if (has_id(&x, KNOWN[k].id)) { x.order = k; x.about = KNOWN[k].about[!lang_pt]; x.warning = KNOWN[k].warning[!lang_pt]; x.kind = KNOWN[k].kind; break; }
         int i = m->count++; while (i > 0 && before(&x, &m->items[i - 1])) { m->items[i] = m->items[i - 1]; i--; }
         m->items[i] = x;
     }
@@ -155,18 +156,18 @@ void mods_press(Mods *m, int i, char *say, size_t size)
 {
     *say = 0; int asked = m->asked; m->asked = -1; if (i < 0 || i >= m->count) return;
     Mod *x = &m->items[i]; char also[200] = "";
-    if (x->kind == ALWAYS_ON && x->on) { snprintf(say, size, "%s corrige o jogo no Switch e fica sempre ligado.", x->name); return; }
-    if (x->kind == FOLLOWS) { snprintf(say, size, "%s liga e desliga sozinho, junto com os mods que precisam dele.", x->name); return; }
+    if (x->kind == ALWAYS_ON && x->on) { snprintf(say, size, T("%s corrige o jogo no Switch e fica sempre ligado.", "%s fixes the game on the Switch and stays on."), x->name); return; }
+    if (x->kind == FOLLOWS) { snprintf(say, size, T("%s liga e desliga sozinho, junto com os mods que precisam dele.", "%s goes on and off by itself, with the mods that need it."), x->name); return; }
     if (!x->on) {
-        const char *id = missing(m, i, 8); if (id) { snprintf(say, size, "%s precisa de %s, que não está instalado.", x->name, id); return; }
-        turn_on(m, i, also, sizeof also); if (*also) snprintf(say, size, "Também liguei: %s", also);
+        const char *id = missing(m, i, 8); if (id) { snprintf(say, size, T("%s precisa de %s, que não está instalado.", "%s needs %s, which is not installed."), x->name, id); return; }
+        turn_on(m, i, also, sizeof also); if (*also) snprintf(say, size, T("Também liguei: %s", "Also turned on: %s"), also);
         return;
     }
     // what goes off with it can have a warning too
     static Mods after; after = *m; turn_off(&after, i, also, sizeof also); const char *warning = 0;
     for (int n = 0; n < m->count && !warning; n++) if (m->items[n].on && !after.items[n].on) warning = m->items[n].warning;
     if (warning && asked != i) { m->asked = i; snprintf(say, size, "%s", warning); return; }
-    *m = after; if (*also) snprintf(say, size, "Também desliguei: %s", also);
+    *m = after; if (*also) snprintf(say, size, T("Também desliguei: %s", "Also turned off: %s"), also);
     for (int n = 0; n < m->count; n++) if (m->items[n].kind == FOLLOWS && m->items[n].on && !wanted(m, n)) m->items[n].on = 0;
 }
 
@@ -180,7 +181,7 @@ int mods_save(Mods *m, char *say, size_t size)
     for (int i = 0; i < m->count; i++) {
         Mod *x = &m->items[i]; if (x->on == x->was_on || !move(m, x, x->on)) continue;
         int stuck = 0; while (i-- > 0) if (m->items[i].on != m->items[i].was_on) stuck |= move(m, &m->items[i], m->items[i].was_on);
-        snprintf(say, size, stuck ? "Erro no cartão ao mudar %s. Confira a pasta de mods." : "Não consegui mudar %s no cartão. Nada foi alterado.", x->name); return -1;
+        snprintf(say, size, stuck ? T("Erro no cartão ao mudar %s. Confira a pasta de mods.", "SD card error while changing %s. Check the mods folder.") : T("Não consegui mudar %s no cartão. Nada foi alterado.", "Could not change %s on the SD card. Nothing was changed."), x->name); return -1;
     }
     for (int i = 0; i < m->count; i++) m->items[i].was_on = m->items[i].on;
     return 0;

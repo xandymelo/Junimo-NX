@@ -1,9 +1,11 @@
 // Start screen for SAMPI-NX: switches mods on and off, then starts smapi_nx.nro in the same session (full memory is kept).
 #include "nav.h"
+#include "lang.h"
 #include "setup.h"
 #include "ui.h"
 #include <switch.h>
 #include <stdio.h>
+#include <string.h>
 #include <unistd.h>
 #define BASE "/switch/smapi-nx"
 #define GAME "sdmc:" BASE "/smapi_nx.nro"
@@ -12,23 +14,32 @@ static Mods mods; static char say[300];
 
 static int play(void)
 {
-    if (access(BASE "/smapi_nx.nro", F_OK)) snprintf(say, sizeof say, "Não encontrei o jogo em " BASE "/smapi_nx.nro");
-    else if (!envHasNextLoad()) snprintf(say, sizeof say, "Este menu homebrew não consegue abrir outro aplicativo.");
+    if (access(BASE "/smapi_nx.nro", F_OK)) snprintf(say, sizeof say, T("Não encontrei o jogo em " BASE "/smapi_nx.nro", "The game was not found: " BASE "/smapi_nx.nro"));
+    else if (!envHasNextLoad()) snprintf(say, sizeof say, T("Este menu homebrew não consegue abrir outro aplicativo.", "This homebrew menu can't open another app."));
     // without SpaceCore, loading a farm hung while the background compile was running
     else if (mods_save(&mods, say, sizeof say) || setup_apply(BASE, mods_has(&mods, "spacechase0.SpaceCore"), say, sizeof say)) return 0;
-    else if (R_FAILED(envSetNextLoad(GAME, "\"" GAME "\""))) snprintf(say, sizeof say, "Não consegui abrir o jogo.");
+    else if (R_FAILED(envSetNextLoad(GAME, "\"" GAME "\""))) snprintf(say, sizeof say, T("Não consegui abrir o jogo.", "Could not start the game."));
     else return 1;
     return 0;
 }
 
+// The language code is text in a number, like "pt-BR". English when the console doesn't answer.
+static void console_language(void)
+{
+    u64 code = 0; char s[9] = ""; if (R_FAILED(setInitialize())) return;
+    if (R_SUCCEEDED(setGetSystemLanguage(&code))) memcpy(s, &code, 8);
+    setExit(); lang_set(s);
+}
+
 int main(void)
 {
+    console_language();
     mods_load(BASE "/game/Mods", &mods); Ui ui = { &mods, 0, setup_farms(BASE), say }; int dirty = 1, touching = 0, leaving = 0;
     PlFontData font; Result rc = plInitialize(PlServiceType_User);
     if (R_SUCCEEDED(rc)) rc = plGetSharedFontByType(&font, PlSharedFontType_Standard);
     if (R_FAILED(rc) || ui_init(font.address, font.size)) return 1;
     AppletType type = appletGetAppletType(); int blocked = type != AppletType_Application && type != AppletType_SystemApplication;
-    static const char LOW[] = "Pouca memória para jogar: segure R ao abrir um jogo para entrar no menu homebrew.";
+    const char *LOW = T("Pouca memória para jogar: segure R ao abrir um jogo para entrar no menu homebrew.", "Not enough memory to play: hold R while opening a game to enter the homebrew menu.");
     if (blocked) snprintf(say, sizeof say, "%s", LOW);
     padConfigureInput(1, HidNpadStyleSet_NpadStandard); PadState pad; padInitializeDefault(&pad); hidInitializeTouchScreen();
     Nav nav = {0};

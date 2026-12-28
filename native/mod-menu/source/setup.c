@@ -1,4 +1,5 @@
 #include "setup.h"
+#include "lang.h"
 #include <dirent.h>
 #include <errno.h>
 #include <stdio.h>
@@ -42,13 +43,13 @@ int setup_apply(const char *base, int warmup, char *error, size_t error_size)
 {
     char mods[PATH_SIZE], home[PATH_SIZE]; snprintf(mods, sizeof mods, "%s/game/Mods", base); snprintf(home, sizeof home, "%s/home", base);
     char path[PATH_SIZE], temp[PATH_SIZE], old[PATH_SIZE], dir[PATH_SIZE + 32], line[512]; FILE *in, *out;
-    if (!is_dir(mods)) { snprintf(error, error_size, "A pasta de mods não existe: %s", mods); return -1; }
+    if (!is_dir(mods)) { snprintf(error, error_size, T("A pasta de mods não existe: %s", "The mods folder does not exist: %s"), mods); return -1; }
     snprintf(dir, sizeof dir, "%s/.config/StardewValley", home); int bad = make_dirs(dir); snprintf(dir, sizeof dir, "%s/.local/share", home);
-    if (bad || make_dirs(dir)) { snprintf(error, error_size, "Não consegui criar a pasta de saves: %s", home); return -1; }
+    if (bad || make_dirs(dir)) { snprintf(error, error_size, T("Não consegui criar a pasta de saves: %s", "Could not create the saves folder: %s"), home); return -1; }
     snprintf(path, sizeof path, "%s/mono-options.txt", base); snprintf(temp, sizeof temp, "%s/mono-options.new", base); snprintf(old, sizeof old, "%s/mono-options.old", base);
     // an interrupted change leaves the file under its .old name
     if (!is_file(path) && is_file(old)) rename(old, path);
-    if (!(out = fopen(temp, "w"))) { snprintf(error, error_size, "Não consegui gravar no cartão: %s", strerror(errno)); return -1; }
+    if (!(out = fopen(temp, "w"))) { snprintf(error, error_size, T("Não consegui gravar no cartão: %s", "Could not write to the SD card: %s"), strerror(errno)); return -1; }
     if ((in = fopen(path, "r"))) {
         while (fgets(line, sizeof line, in)) {
             char *k = trim(line); int ours = !*k; for (size_t i = 0; i < sizeof KEYS / sizeof *KEYS; i++) { size_t n = strlen(KEYS[i]); ours |= !strncmp(k, KEYS[i], n) && k[n] == '='; }
@@ -60,8 +61,8 @@ int setup_apply(const char *base, int warmup, char *error, size_t error_size)
     bad = ferror(out); bad |= fclose(out);
     // the SD card file system can't rename over an existing file
     if (!bad) { remove(old); int had = is_file(path); bad = had && rename(path, old); if (!bad && rename(temp, path)) { bad = 1; if (had) rename(old, path); } }
-    if (bad) { remove(temp); snprintf(error, error_size, "Não consegui gravar a configuração no cartão."); return -1; }
+    if (bad) { remove(temp); snprintf(error, error_size, T("Não consegui gravar a configuração no cartão.", "Could not write the settings to the SD card.")); return -1; }
     remove(old);
-    if (set_warmup(base, !warmup)) { snprintf(error, error_size, "Não consegui gravar a configuração no cartão."); return -1; }
+    if (set_warmup(base, !warmup)) { snprintf(error, error_size, T("Não consegui gravar a configuração no cartão.", "Could not write the settings to the SD card.")); return -1; }
     return 0;
 }

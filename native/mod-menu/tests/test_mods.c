@@ -1,3 +1,4 @@
+#include "../source/lang.h"
 #include "../source/mods.h"
 #include "../source/nav.h"
 #include "../source/setup.h"
@@ -64,5 +65,14 @@ int main(void)
     nav_step(&nav, 0, 0); int normal = 0; for (int i = 0; i < 12; i++) normal += nav_step(&nav, 0, 1); nav_step(&nav, 0, 0); check(normal == 1, "given a normal press of a fifth of a second, when released, then it moves only one row");
     int held = 0; for (int i = 0; i < 60; i++) held += nav_step(&nav, 0, 1); check(held > 5 && held < 12, "given down is held for a second, when waiting, then it keeps moving at a readable speed");
     check(nav_step(&nav, 1, 0) == -1 && nav_step(&nav, 1, 1) == 0, "given down is held, when changing to up, then it moves up at once, and both together do nothing");
+    lang_set("pt-BR"); int br = lang_pt; lang_set("pt"); int pt = lang_pt; lang_set("en-US"); int en = lang_pt; lang_set("ja"); int ja = lang_pt; lang_set(""); int none = lang_pt;
+    check(br && pt && !en && !ja && !none, "given the console language, when it is Portuguese, then the menu is Portuguese, and English for any other");
+    put("game/Mods/SpaceCore/manifest.json", "{ \"Name\": \"SpaceCore\", \"UniqueID\": \"spacechase0.SpaceCore\" }");
+    static Mods e, q; lang_set("en-US"); mods_load(dir, &e); lang_set("pt-BR"); mods_load(dir, &q); int same = e.count != q.count, known = 0;
+    for (int i = 0; i < e.count && i < q.count; i++) if (*e.items[i].about) { known++; same |= !strcmp(e.items[i].about, q.items[i].about) || strcmp(e.items[i].folder, q.items[i].folder); }
+    check(!same && known >= 5, "given both languages, when loading, then the same mods come with a description in each language");
+    lang_set("en-US"); mods_load(dir, &e); mods_press(&e, at(&e, "NeedsMissing"), say, sizeof say); check(!strcmp(say, "Orphan needs Not.Here, which is not installed."), "given English, when a dependency is missing, then the message is English");
+    int w = at(&e, "PelipperTown.Mod"); if (!e.items[w].on) { e.items[at(&e, "SpaceCore")].on = 1; e.items[w].on = 1; } mods_press(&e, w, say, sizeof say); check(strstr(say, "Press again") && e.items[w].on, "given English, when switching Pokemon off, then the question is English");
+    setup_apply("/nowhere", 0, say, sizeof say); check(!strncmp(say, "The mods folder", 15), "given English, when the mods folder is missing, then the error is English");
     return failed;
 }

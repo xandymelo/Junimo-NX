@@ -1,4 +1,5 @@
 #include "ui.h"
+#include "lang.h"
 #include <ft2build.h>
 #include FT_FREETYPE_H
 #include <math.h>
@@ -72,12 +73,12 @@ void ui_draw(const Ui *u, uint32_t *pixels, int stride)
     px = pixels; row_len = stride;
     for (int y = 0; y < UI_H; y++) { uint32_t c = 0xff000000u; float t = (float)y / UI_H; for (int i = 0; i < 3; i++) { int a = (SKY_TOP >> (16 - 8 * i)) & 255, b = (SKY_LOW >> (16 - 8 * i)) & 255; c |= (uint32_t)(a + (b - a) * t) << (8 * i); } for (int x = 0; x < UI_W; x++) px[y * row_len + x] = c; }
     const Mods *m = u->mods; char line[160]; int on = mods_on(m);
-    text(ROW_X, 76, 42, PAPER, ROW_W, "Stardew Valley com mods");
-    snprintf(line, sizeof line, "%d de %d mods ligados, %d fazenda%s", on, m->count, u->farms, u->farms == 1 ? "" : "s"); text(ROW_X, 112, 21, PAPER_SOFT, ROW_W, line);
+    text(ROW_X, 76, 42, PAPER, ROW_W, T("Stardew Valley com mods", "Stardew Valley with mods"));
+    snprintf(line, sizeof line, T("%d de %d mods ligados, %d fazenda%s", "%d of %d mods on, %d farm%s"), on, m->count, u->farms, u->farms == 1 ? "" : "s"); text(ROW_X, 112, 21, PAPER_SOFT, ROW_W, line);
     if (!u->selected) round_rect(ROW_X - 5, PLAY_Y - 5, ROW_W + 10, PLAY_H + 10, 21, GOLD, 1);
     round_rect(ROW_X, PLAY_Y, ROW_W, PLAY_H, 16, u->selected ? CARD : CARD_ON, 1);
-    text(ROW_X + 28, PLAY_Y + 44, 32, u->selected ? PAPER : INK, 400, "Jogar");
-    if (mods_changed(m)) { const char *s = "Suas mudanças serão salvas"; text(ROW_X + ROW_W - 28 - text_width(s, 21), PLAY_Y + 41, 21, u->selected ? PAPER_SOFT : INK_SOFT, 500, s); }
+    text(ROW_X + 28, PLAY_Y + 44, 32, u->selected ? PAPER : INK, 400, T("Jogar", "Play"));
+    if (mods_changed(m)) { const char *s = T("Suas mudanças serão salvas", "Your changes will be saved"); text(ROW_X + ROW_W - 28 - text_width(s, 21), PLAY_Y + 41, 21, u->selected ? PAPER_SOFT : INK_SOFT, 500, s); }
     int first = first_row(u);
     for (int r = 0; r < ROWS && first + r < m->count; r++) {
         const Mod *x = &m->items[first + r]; int y = ROW_Y + r * ROW_STEP, here = first + r + 1 == u->selected, fixed = x->kind != FREE, sw = ROW_X + ROW_W - 74;
@@ -91,9 +92,9 @@ void ui_draw(const Ui *u, uint32_t *pixels, int stride)
         int h = ROWS * ROW_STEP - (ROW_STEP - ROW_H), bar = h * ROWS / m->count; round_rect(ROW_X + ROW_W + 18, ROW_Y, 6, h, 3, PAPER, .2f);
         round_rect(ROW_X + ROW_W + 18, ROW_Y + (h - bar) * first / (m->count - ROWS), 6, bar, 3, PAPER, .8f);
     }
-    if (!m->count) text(ROW_X, 300, 28, PAPER, ROW_W, "Nenhum mod encontrado em /switch/smapi-nx/game/Mods");
+    if (!m->count) text(ROW_X, 300, 28, PAPER, ROW_W, T("Nenhum mod encontrado em /switch/smapi-nx/game/Mods", "No mods found in /switch/smapi-nx/game/Mods"));
     if (u->message && *u->message) { round_rect(ROW_X, 596, ROW_W, 40, 12, m->asked >= 0 ? RED : INK, 1); text(ROW_X + 20, 623, 21, PAPER, ROW_W - 40, u->message); }
-    int x = hint(ROW_X, "A", !u->selected ? "Jogar" : m->items[u->selected - 1].on ? "Desligar" : "Ligar"); if (u->selected) x = hint(x, "+", "Jogar"); hint(x, "B", mods_changed(m) ? "Salvar e sair" : "Sair");
+    int x = hint(ROW_X, "A", !u->selected ? T("Jogar", "Play") : m->items[u->selected - 1].on ? T("Desligar", "Turn off") : T("Ligar", "Turn on")); if (u->selected) x = hint(x, "+", T("Jogar", "Play")); hint(x, "B", mods_changed(m) ? T("Salvar e sair", "Save and exit") : T("Sair", "Exit"));
 }
 int ui_item_at(const Ui *u, int x, int y)
 {

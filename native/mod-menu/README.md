@@ -1,6 +1,6 @@
 # Mod menu
 
-A small start screen for the Switch: turn mods on and off, then start the game. The screen is in Portuguese for now.
+A small start screen for the Switch: turn mods on and off, then start the game. It is in Portuguese when the console is set to Portuguese, and in English otherwise.
 
 - Copy `stardew-mods.nro` to `/switch/` and start it from the Homebrew Menu (hold R while opening a game, so there is enough memory).
 - A mod is turned off by putting a dot in front of its folder name. SMAPI ignores those folders. Nothing is deleted.

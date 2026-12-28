@@ -10,7 +10,7 @@ Junimo-NX is a fork of [SMAPI-NX](https://github.com/BlackDes1/SAMPI-NX) by Blac
 
 ![The mod menu, with a list of mods and a switch next to each one](docs/images/mod-menu.png)
 
-The picture was drawn on a computer with the same code. The menu is in Portuguese for now.
+The picture was drawn on a computer with the same code. The menu is in Portuguese when the console is, and in English otherwise.
 
 ## What is different from SMAPI-NX
 
@@ -25,7 +25,7 @@ There is no download yet, so you build it yourself. You need your own PC copy of
 
 1. Build and install the game with your mods, following the [SMAPI-NX guide](docs/SMAPI-NX.md).
 2. Build the menu with `native/mod-menu/build.sh` and copy `stardew-mods.nro` to `/switch/` on the SD card.
-3. On the Switch, hold R while opening any game to enter the Homebrew Menu, then open **Stardew com mods**.
+3. On the Switch, hold R while opening any game to enter the Homebrew Menu, then open **Junimo-NX**.
 
 Mods are compiled together with the game. The menu can turn off what you built, but a new mod needs a new build. Back up your saves first.
 
