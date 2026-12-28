@@ -4,7 +4,7 @@ Pasta de trabalho do projeto. Nada importante fica em pasta temporária.
 
 ## Situação em 28/12/2026
 
-No cartão: tela de um perfil só (`stardew-mods.nro`), jogo `pokemon-68-saves.nro` e `SmapiNx.Boot.dll` do ramo `cartao`.
+O cartão tem só esta versão (as antigas foram apagadas em 28/12; cópias em `sampi/launchers/`, `out/` e `trabalho/limpeza/`): tela de um perfil só (`stardew-mods.nro`), jogo `pokemon-68-saves.nro` e `SmapiNx.Boot.dll` do ramo `cartao`.
 
 Falta testar no console:
 1. Dormir várias noites na `mosu_458085793` (erro da missão do dia).
@@ -35,13 +35,15 @@ Depois dos testes: issue e PR do erro da missão (ramo `quest-write`) e PR dos b
 - Conferir se os Pokémon sobrevivem a uma noite com o mod desligado (cópia, 2 minutos): `tests/pokemon-desligado/run.sh <pasta do save>`
 - Compilar a tela: `colima start -p sampi --activate=false`, `seletor/build.sh`, `colima stop -p sampi`
 - Compilar o jogo: `RESUME=1 ./build-sampi-turbo.sh sampi/pokemon` com a mesma máquina ligada
-- Backup e leitura do cartão, sem gravar: `tools/mtp/pre-perfis.sh`
+- Backup e leitura do cartão, sem gravar: `tools/mtp/backup.sh`
 
 ## Regras
 
 - Gravar no cartão, publicar ou comentar no GitHub só com autorização para aquela vez.
 - Antes de gravar: backup das fazendas. Nunca sobrescrever; renomear o antigo para `.bak`.
 - `smapi_nx.nro` contém o jogo: nunca publicar.
+
+- Apagar do cartão só com `tools/mtp/bin/mtpdel`, com lista exata, ensaio (`dry`) antes e confirmação da lista.
 
 ## Issues e PRs
 
