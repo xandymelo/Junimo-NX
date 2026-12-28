@@ -12,3 +12,4 @@ test/
 logs/
 .vs/
 __pycache__/
+native/mod-menu/out/

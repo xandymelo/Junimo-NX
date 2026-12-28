@@ -1,3 +1,16 @@
+# Junimo-NX
+
+A fork of [SMAPI-NX](https://github.com/BlackDes1/SAMPI-NX) by BlackDes1, with a start screen to turn mods on and off. Based on v1.1. Unofficial fan project, see the notice at the end.
+
+What is different here:
+
+- [Mod menu](native/mod-menu/README.md): choose the mods on the console before the game starts.
+- Saving the day no longer fails when SpaceCore is installed and the daily quest asks for an item (reproduced and fixed on a computer, not confirmed on the console yet).
+
+There is no release of this fork. Everything below is the original README, and its download links and builder are the original ones.
+
+---
+
 # SMAPI-NX
 
 **Stardew Valley (PC) + SMAPI + C# mods on a Nintendo Switch with custom firmware.**
